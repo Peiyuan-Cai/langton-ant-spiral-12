@@ -19,11 +19,10 @@
 
 \begin{document}
 \begin{abstract}
-With twelve initially black squares, Langton's ant can avoid the standard
-104-step highway. In our example it follows an expanding spiral after
-$17{,}393$ steps. We prove in Lean~4 that its turns are not eventually
-periodic. Previous work shows that at least four black squares are needed
-to avoid the highway. Our construction gives a new upper bound of twelve.
+Let $k$ be the least number of initially black squares needed for Langton's ant
+to avoid the 104-step highway. In our twelve-square example the ant spirals outwards
+after $17{,}393$ steps. We prove in Lean~4 that the turns are not eventually
+periodic. Together with the result for at most two squares, this gives $3\le k\le 12$.
 \end{abstract}
 \maketitle
 \vspace{-18pt}
@@ -35,11 +34,12 @@ right on white and left on black, flips the colour of its square and steps
 forward. Every trajectory is unbounded~\cite{bt}. Gale~\cite[p.~55]{gale}
 gives a proof due to Kong and Cohen.
 
-On an all-white board the ant eventually repeats a block of 104 turns,
-building the diagonal highway observed by Propp~\cite[p.~55]{gale}.
-Must it do so from every finite set of black squares~\cite[$\S$1.2]{gmg}?
-Hao Ke~\cite{ke}, imfinn~\cite{two} and Qunxing~\cite{three} give affirmative
-answers for one, two and three squares, respectively.
+On an all-white board the ant eventually repeats a block of 104 turns, building
+the diagonal highway observed by Propp~\cite[p.~55]{gale}.
+Does every finite set of black squares lead to this highway~\cite[$\S$1.2]{gmg}?
+Hao Ke~\cite{ke} proved this for one square and imfinn~\cite{two} for at most
+two, giving $k\ge 3$. Qunxing~\cite{three} reports a computer-assisted proof
+for three squares. The cited version does not include a full Lean formalization.
 
 Gundersen~\cite{gundersen} disproved the conjecture with a spiral starting
 from 741 black squares. Morihara~\cite{morihara} reached the same spiral from 385.
