@@ -1,5 +1,7 @@
 # Twelve black squares suffice for Langton's ant to avoid the highway
 
+*To appear on Hexagon* · [hexagon:2612.06991](https://hexagonmath.org/2612.06991v1)
+
 **Peiyuan Cai** · [Three-page note](paper/twelve-ams.pdf) · [Starting coordinates](seed.json) · [Lean proof](lean/Counterexample.lean)
 
 After 17,393 steps the ant reaches (33, 4) facing east and begins an expanding spiral.
