@@ -20,10 +20,10 @@
 
 \begin{document}
 \begin{abstract}
-Let $k$ be the least number of initially black squares needed for Langton's ant
-to avoid the 104-step highway. In our twelve-square example the ant spirals outwards
-after $17{,}393$ steps. We prove in Lean~4 that the turns are not eventually
-periodic. Together with the result for at most two squares, this gives $3\le k\le 12$.
+Earlier work shows that Langton's ant needs at least three initially black
+squares to avoid the standard 104-step highway. We give an example in which
+the ant follows an expanding spiral. We prove in Lean~4 that its turns are
+not eventually periodic, establishing an upper bound of twelve.
 \end{abstract}
 \maketitle
 \vspace{-18pt}
@@ -36,10 +36,10 @@ forward. Every trajectory is unbounded~\cite{bt}. Gale~\cite[p.~55]{gale}
 gives a proof due to Kong and Cohen.
 
 On an all-white board the ant eventually repeats a block of 104 turns, building
-the diagonal highway observed by Propp~\cite[p.~55]{gale}.
-Does every finite set of black squares lead to this highway~\cite[$\S$1.2]{gmg}?
+the diagonal highway Propp observed~\cite[p.~55]{gale}.
+Must this happen with finitely many black squares~\cite[$\S$1.2]{gmg}?
 Hao Ke~\cite{ke} proved this for one square and imfinn~\cite{two} for at most
-two, giving $k\ge 3$. Qunxing~\cite{three} reports a computer-assisted proof
+two, giving a lower bound of three. Qunxing~\cite{three} reports a computer-assisted proof
 for three squares.\footnote{The cited version does not include a full Lean formalization.}
 
 Gundersen~\cite{gundersen} disproved the conjecture with a spiral starting
@@ -79,16 +79,17 @@ southern part of the board, keeping all 83 entries into that region in order.
 \section{The proposed walk}
 
 After $17{,}393$ steps the ant is at $(33,4)$ facing east. The next
-$4{,}536$ turns take it twice around the frame in Figure~\ref{fig:boards}. Call these two circuits
-a \emph{double lap}, as in~\cite{offroad}. Write $Q_0$ for this string of
-left and right turns and $V$ for its first 32 letters. We claim that
-double lap $m$, starting with $m=0$, has the form
+$4{,}536$ turns take it twice around the frame in Figure~\ref{fig:boards}.
+We call two such circuits a \emph{double lap}~\cite{offroad}.
+Let $Q_m$ be the sequence of turns in double lap $m$, counting from $m=0$.
+Let $V$ be the first 32 turns of $Q_0$ and write $V^n$ for $n$ copies of $V$.
+In segment $i$, the table gives the initial number $a_i$ of copies of $V$
+and the length $|W_i|$ of the fixed word that follows them. We claim that
 \begin{equation}\label{eq:word}
  Q_m=V^{a_1+m}W_1\,V^{a_2+m}W_2\cdots V^{a_{16}+m}W_{16}.
 \end{equation}
-The table tells us how to cut $Q_0$ into segments. For each column $i$,
-check that the next $32a_i$ turns give $a_i$ copies of $V$, then take the next
-$|W_i|$ turns as $W_i$.
+To recover $W_1,\ldots,W_{16}$, read $Q_0$ from left to right. In column $i$,
+check the next $32a_i$ turns against $V^{a_i}$, then take the next $|W_i|$ turns as $W_i$.
 \[
 \setlength{\arraycolsep}{3.6pt}
 \begin{array}{r|rrrrrrrrrrrrrrrr}
@@ -169,24 +170,24 @@ have gone as planned, so the colour would force the prescribed turn.
 \noindent\emph{The first comparison.}
 Let $R_m$ be the set of squares visited in $Q_m$ and $B_m$ the set of
 black squares after $t_m=17{,}393+\sum_{i=0}^{m-1}|Q_i|$ actual steps.
-Collect the mismatches between $B_1$ and the pullback of $B_0$ in $D$,
-and their successive images in $S$.
+Let $D$ be the symmetric difference of $B_1$ and $f^{-1}(B_0)$,
+and let $S$ collect the successive images of $D$ under $f$.
 \[
  D=B_1\mathbin{\triangle} f^{-1}(B_0),\qquad
- S=\bigcup_{k\ge1}f^k(D).
+ S=\bigcup_{r\ge1}f^r(D).
 \]
 Starting at $f(z)$ for each $z\in D$, we fold until both coordinates
 reach their fixed intervals. This finite calculation gives
 \[
  |R_0|=1600,\qquad |D|=283,\qquad |S|=361,\qquad S\cap R_0=\varnothing .
 \]
-Thus no later double lap visits $D$. If $Q_k$ visited $z\in D$ for some
-$k\ge1$, applying Lemma~\ref{lem:fold} $k$ times would place $f^k(z)$
+Thus no later double lap visits $D$. If $Q_r$ visited $z\in D$ for some
+$r\ge1$, applying Lemma~\ref{lem:fold} $r$ times would place $f^r(z)$
 in both $S$ and $R_0$.
 
 \medskip
 \noindent\emph{Induction.}
-Put $U_m=\bigcup_{k\ge m}R_k$. We prove that the ant follows
+Put $U_m=\bigcup_{r\ge m}R_r$. We prove that the ant follows
 the proposed walk through $Q_m$ and that
 \begin{equation}\label{eq:invariant}
  z\in B_{m+1}\quad\Longleftrightarrow\quad f(z)\in B_m
