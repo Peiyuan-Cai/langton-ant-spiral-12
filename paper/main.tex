@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amssymb,graphicx,microtype}
+\usepackage[a4paper,textwidth=152mm,textheight=239mm,top=28mm,hcentering,
+  headheight=14pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Twelve black squares suffice for Langton's ant to avoid the highway},
+  pdfauthor={Peiyuan Cai}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb{Z}}
+\setlength{\emergencystretch}{1em}
+\setlength{\intextsep}{10pt plus 1pt minus 1pt}
+\raggedbottom
+
+\title[Twelve black squares for Langton's ant]{Twelve black squares suffice for\\
+  Langton's ant to avoid the highway}
+\author{Peiyuan Cai}
+\date{December 24, 2026}
+
+\begin{document}
+\begin{abstract}
+With twelve initially black squares, Langton's ant can avoid the standard
+104-step highway. In our example it follows an expanding spiral after
+$17{,}393$ steps. We prove in Lean~4 that its turns are not eventually
+periodic. Previous work shows that at least four black squares are needed
+to avoid the highway. Our construction gives a new upper bound of twelve.
+\end{abstract}
+\maketitle
+\vspace{-10pt}
+
+
+\section{The configuration}
+On $\Z^2$, Langton's ant turns right on white and left on black, flips the
+colour of its square and moves one step forward. On an all-white board
+it eventually builds a diagonal highway, repeating the same 104 turns.
+
+Hao Ke~\cite{ke} showed that one black square cannot prevent this, wherever
+we put it. The proofs for two squares (imfinn~\cite{two}) and three
+(Qunxing~\cite{three}) also allow arbitrary placements.
+
+Gundersen~\cite{gundersen} found a spiral starting from 741 black squares.
+Morihara~\cite{morihara} reached the same spiral from smaller patterns.
+Kawaguchi and HIVE~\cite{kawaguchi} described a spiral in pairs of laps.
+We started from offroad-ant's 97-square example~\cite{offroad} and adapted
+its double-lap construction and Lean proof to different corners and joins.
+
+\begin{theorem}\label{thm:ant}
+Start the ant at the origin facing north, with east and north as the positive
+coordinate directions. Colour the following squares black and all others white:
+\[
+\begin{array}{rrrrrr}
+(-2,1)&(1,9)&(1,11)&(2,-11)&(2,-3)&(2,0)\\
+(2,11)&(3,-10)&(4,10)&(9,-2)&(9,4)&(11,-1).
+\end{array}
+\]
+For every positive integer $P$ there are arbitrarily late times $t$ at which
+the turns at $t$ and $t+P$ differ. In particular, the ant never settles into
+the standard highway.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{configuration.pdf}\par
+\smallskip
+\makebox[.31\linewidth]{$t=0$}\hfill
+\makebox[.31\linewidth]{$t=17{,}393$}\hfill
+\makebox[.31\linewidth]{$t=52{,}289$}\par
+\caption{The ant (dot) and the black squares at three scales.}
+\label{fig:boards}
+\end{figure}
+
+The last step from fourteen squares to twelve was to reroute the ant
+through the southern part of the board, keeping all 83 entries into that
+region in the same order. Any smaller example would need between four
+and eleven black squares.
+\newpage
+\section{The proposed walk}
+
+After $17{,}393$ steps the ant is at $(33,4)$ facing east. The next
+$4{,}536$ turns take it twice around the frame in Figure~\ref{fig:boards}. Call these two circuits
+a \emph{double lap}, as in~\cite{offroad}. Write $Q_0$ for this string of
+left and right turns and $V$ for its first 32 letters. We claim that
+double lap $m$, starting with $m=0$, has the form
+\begin{equation}\label{eq:word}
+ Q_m=V^{a_1+m}W_1\,V^{a_2+m}W_2\cdots V^{a_{16}+m}W_{16}.
+\end{equation}
+The table tells us how to cut $Q_0$ into segments. For each column $i$,
+check that the next $32a_i$ turns give $a_i$ copies of $V$, then take the next
+$|W_i|$ turns as $W_i$.
+\[
+\setlength{\arraycolsep}{3.6pt}
+\begin{array}{r|rrrrrrrrrrrrrrrr}
+a_i &6&4&8&6&3&6&4&6&5&5&7&6&5&6&4&6\\
+|W_i|&69&76&69&32&203&44&211&44&181&44&181&32&211&76&203&76
+\end{array}
+\]
+Each copy of $V$ moves the ant four squares to its left without changing
+its heading. Adding one copy to each run gives $|Q_m|=4536+512m$.
+Start $Q_m$ at $(33+4m,4)$ facing east. For $m=0,1$ it ends at
+$(37+4m,4)$ facing east, exactly where $Q_{m+1}$ starts. This holds for
+all $m$ because the headings stay the same and the endpoints are affine
+functions of $m$.
+
+\subsection*{Matching visits}
+For the moment, trace $Q_m$ without looking at the colours.
+At each square $z$, list the turns there in order and call the list $T_m(z)$.
+To compare successive double laps, fold the plane by a map $f$. Leave $x$
+fixed in $[-19,18)$ and $y$ in $[-13,19)$. Move each coordinate outside
+its interval four units towards zero.
+
+\begin{lemma}\label{lem:fold}
+For every $m\ge0$ and $z\in\Z^2$, we have $T_{m+1}(z)=T_m(f(z))$.
+\end{lemma}
+\begin{proof}
+Label the positions of $W_i$ individually. Give the 32 positions of $V$
+another 32 labels, reusing them in every copy of $V$ in this segment.
+Use fresh labels for each segment. Fix one label and let $E_m$ be the set
+of squares where it occurs in $Q_m$. For $W_i$ this is a single square.
+For $V$ it is a row or column of $a_i+m$ squares spaced four units apart.
+In both cases the endpoints are affine in $m$ and their coordinates keep
+the same residues modulo four.
+
+For instance, the first letter of $V$ in the first segment gives
+\[
+ E_0=\{33\}\times\{4,8,12,16,20,24\},\qquad
+ E_1=\{37\}\times\{4,8,12,16,20,24,28\}.
+\]
+The fold sends $37$ to $33$ and the seven heights to $4,8,12,16,16,20,24$.
+Thus $E_1=f^{-1}(E_0)$, with an extra copy at the fold.
+
+We checked $E_1=f^{-1}(E_0)$ for all $16\cdot32+\sum_i|W_i|=2264$
+labels by tracing $Q_0$ and $Q_1$. For each $z\in E_0$, only the nine
+points in $z+\{-4,0,4\}^2$ can map to $z$.
+
+To see why checking $Q_0$ and $Q_1$ suffices, consider one coordinate at a time.
+Within a residue class modulo four, let $\ell,h$ be the first and last
+fixed points. The fold moves every point outside $[\ell,h]$ one place
+inwards. It is nondecreasing and onto, so the preimage of an interval
+$[p,q]$ in this class has endpoints
+\[
+ p'=\begin{cases}p-4&p\le \ell,\\p&\ell<p\le h,\\p+4&p>h,\end{cases}
+ \qquad
+ q'=\begin{cases}q-4&q<\ell,\\q&\ell\le q<h,\\q+4&q\ge h.\end{cases}
+\]
+Each endpoint stays in the same case at every iteration. Since $E_0$ is
+a product of two such intervals, the endpoints of $(f^m)^{-1}(E_0)$ are
+affine in $m$. They agree with those of $E_m$ at $m=0,1$, hence for all $m$.
+
+It remains to check the order of visits. Let $u\ne0$ be the displacement
+of one copy of $V$ and $s$ the shift of the run's start from $Q_m$ to
+$Q_{m+1}$. A label occurs at most once per square. If it occurs at $f(z)$
+in copy $j$ and at $z$ in copy $j'$, then $(j'-j)u=z-f(z)-s$.
+Thus all matching letters shift by the same number of copies. Their order
+is unchanged, as is the order of the fixed words and segments.
+\end{proof}
+
+\newpage
+\section{Why the ant follows the walk}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ant}]
+We can check a walk one square at a time. At each square the first turn
+must agree with its initial colour, and later turns must alternate.
+These conditions suffice. If the ant ever strayed from the walk, all visits
+up to the first wrong turn would have gone as planned. The colour under
+the ant would then force the prescribed turn.
+
+\medskip
+\noindent\emph{The first comparison.}
+Let $R_m$ be the set of squares visited in $Q_m$ and let $B_0,B_1$
+be the black squares just before and after $Q_0$. The colour of $z$ after
+$Q_0$ need not match that of $f(z)$ before $Q_0$. Collect the mismatches
+in $D$ and their successive images in $S$.
+\[
+ D=B_1\mathbin{\triangle} f^{-1}(B_0),\qquad
+ S=\bigcup_{k\ge1}f^k(D).
+\]
+For each $z\in D$, start at $f(z)$ and keep folding until the point stops
+moving. This takes only finitely many steps, since each coordinate
+eventually reaches its fixed interval. We obtain
+\[
+ |R_0|=1600,\qquad |D|=283,\qquad |S|=361,\qquad S\cap R_0=\varnothing .
+\]
+Thus no later double lap visits $D$. If $Q_k$ visited $z\in D$ for some
+$k\ge1$, applying Lemma~\ref{lem:fold} $k$ times would place $f^k(z)$
+in both $S$ and $R_0$.
+
+\medskip
+\noindent\emph{Induction.}
+Let $U_m$ be the set of squares in the walk
+from $Q_m$ onwards, and $t_m$ the starting time of $Q_m$.
+\[
+ U_m=\bigcup_{k\ge m}R_k,\qquad t_m=17{,}393+\sum_{i=0}^{m-1}|Q_i|.
+\]
+Write $B_m$ for the black squares after $t_m$ actual steps. We prove that
+the ant follows the walk through $Q_m$ and that
+\begin{equation}\label{eq:invariant}
+ z\in B_{m+1}\quad\Longleftrightarrow\quad f(z)\in B_m
+ \qquad (z\in U_{m+1}).
+\end{equation}
+For $m=0$, we have already traced $Q_0$ and shown that $D\cap U_1=\varnothing$.
+
+Suppose the claim holds for $m$. The ant is now in position to start $Q_{m+1}$.
+For each $z\in R_{m+1}$, equation~\eqref{eq:invariant} gives the same
+starting colour at $z$ as at $f(z)$ one double lap earlier.
+Lemma~\ref{lem:fold} gives the same list of turns. The list passed the
+local test at $f(z)$, so it passes at $z$ too. The ant follows $Q_{m+1}$.
+
+For every $z\in U_{m+2}
+\subseteq U_{m+1}$, the two lists have the same length, even if both are
+empty. The colours therefore flip equally often and still agree at the end.
+This gives~\eqref{eq:invariant} for $m+1$.
+
+\medskip
+\noindent\emph{Nonperiodicity.}
+Suppose the turns eventually repeat with period $P>0$. Take $m\ge P$
+large enough that $Q_m$ lies entirely in the periodic part. It begins
+with $V^{6+m}W_1$. The seventh turn of $W_1$ is right. Exactly $32P$
+steps earlier we find the seventh turn of a copy of $V$, which is left.
+A period of $P$ would make these turns equal.
+\end{proof}
+
+\medskip
+\noindent{\small\textsc{Verification.}
+The script \texttt{check\_note.py} repeats the finite checks using only the
+data in this note. In \texttt{Counterexample.lean} (Lean 4.33.0),
+\texttt{Langton.partner} proves Lemma~\ref{lem:fold} by checking inequalities
+for each segment. Theorem~\ref{thm:ant} follows from \texttt{Langton.cells\_count} and
+\texttt{Langton.never\_periodic}.\par}
+\smallskip
+\noindent{\small\textsc{AI use.}
+We set the research direction and wrote the manuscript with OpenAI Codex,
+which wrote the code and adapted the Lean proof under our guidance.\par}
+
+\begin{thebibliography}{7}
+\setlength{\itemsep}{0pt}
+\bibitem{gundersen} B. Gundersen,
+\href{https://hexagonmath.org/2612.04270v1}{\emph{Langton's ant need not build a highway}},
+Hexagon 2612.04270v1 (2026).
+\bibitem{two} imfinn,
+\href{https://github.com/imfinn/langton-two-black/tree/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/exact_two_black}{\emph{Two black cells reach the exact standard highway}},
+GitHub, 55d4e6d (2026).
+\bibitem{kawaguchi} Y. Kawaguchi and HIVE,
+\href{https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/4}{\emph{Langton's ant}, 230-square update},
+Wolfram Community, 23 Dec. 2026.
+\bibitem{ke} H. Ke,
+\emph{Every one-black-cell Langton ant reaches the period-104 highway:
+a Lean-checked proof}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.23675960}{doi:10.5281/zenodo.23675960}.
+\bibitem{morihara} R. Morihara,
+\href{https://hexagonmath.org/2612.04807v1}{\emph{Two smaller seeds for the expanding spiral of Langton's ant}},
+Hexagon 2612.04807v1 (2026).
+\bibitem{offroad} offroad-ant,
+\href{https://github.com/gtjmpaamgdgtpdj/langton-ant-97/tree/f02fb32c62cf7a0e931552ffb3171c3bc4741d56}{\emph{Langton's ant: 97 black squares that never build a highway}},
+GitHub, f02fb32 (2026).
+\bibitem{three} Qunxing,
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/tree/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/paper}{\emph{Langton's ant with three arbitrarily placed black cells}},
+GitHub, 0912c96 (2026).
+\end{thebibliography}
+\end{document}
