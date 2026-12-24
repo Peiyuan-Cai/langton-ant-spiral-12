@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.lake/
+*.olean
+*.olean.*
+*.ilean
+/paper/main.pdf
+*.aux
+*.log
+*.out
+*.synctex.gz
