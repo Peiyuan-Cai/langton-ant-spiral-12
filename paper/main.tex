@@ -9,7 +9,7 @@
 \newtheorem{lemma}{Lemma}
 \newcommand{\Z}{\mathbb{Z}}
 \setlength{\emergencystretch}{1em}
-\setlength{\intextsep}{10pt plus 1pt minus 1pt}
+\setlength{\intextsep}{7pt plus 1pt minus 1pt}
 \raggedbottom
 
 \title[Twelve black squares for Langton's ant]{Twelve black squares suffice for\\
@@ -26,21 +26,24 @@ periodic. Previous work shows that at least four black squares are needed
 to avoid the highway. Our construction gives a new upper bound of twelve.
 \end{abstract}
 \maketitle
-\vspace{-10pt}
+\vspace{-18pt}
 
 
 \section{The configuration}
-On $\Z^2$, Langton's ant turns right on white and left on black, flips the
-colour of its square and moves one step forward. On an all-white board
-it eventually builds a diagonal highway, repeating the same 104 turns.
+In 1986 Langton described a ``virtual ant''~\cite[$\S$11.2]{langton}. On $\Z^2$ it turns
+right on white and left on black, flips the colour of its square and steps
+forward. Every trajectory is unbounded~\cite{bt}. Gale~\cite[p.~55]{gale}
+gives a proof due to Kong and Cohen.
 
-Hao Ke~\cite{ke} showed that one black square cannot prevent this, wherever
-we put it. The proofs for two squares (imfinn~\cite{two}) and three
-(Qunxing~\cite{three}) also allow arbitrary placements.
+On an all-white board the ant eventually repeats a block of 104 turns,
+building the diagonal highway observed by Propp~\cite[p.~55]{gale}.
+Must it do so from every finite set of black squares~\cite[$\S$1.2]{gmg}?
+Hao Ke~\cite{ke}, imfinn~\cite{two} and Qunxing~\cite{three} give affirmative
+answers for one, two and three squares, respectively.
 
-Gundersen~\cite{gundersen} found a spiral starting from 741 black squares.
-Morihara~\cite{morihara} reached the same spiral from smaller patterns.
-Kawaguchi and HIVE~\cite{kawaguchi} described a spiral in pairs of laps.
+Gundersen~\cite{gundersen} disproved the conjecture with a spiral starting
+from 741 black squares. Morihara~\cite{morihara} reached the same spiral from 385.
+Kawaguchi and HIVE~\cite{kawaguchi} described a related spiral in pairs of laps.
 We started from offroad-ant's 97-square example~\cite{offroad} and adapted
 its double-lap construction and Lean proof to different corners and joins.
 
@@ -69,10 +72,8 @@ the standard highway.
 \label{fig:boards}
 \end{figure}
 
-The last step from fourteen squares to twelve was to reroute the ant
-through the southern part of the board, keeping all 83 entries into that
-region in the same order. Any smaller example would need between four
-and eleven black squares.
+We reduced fourteen squares to twelve by rerouting the ant through the
+southern part of the board, keeping all 83 entries into that region in order.
 \newpage
 \section{The proposed walk}
 
@@ -158,25 +159,23 @@ is unchanged, as is the order of the fixed words and segments.
 \section{Why the ant follows the walk}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ant}]
-We can check a walk one square at a time. At each square the first turn
-must agree with its initial colour, and later turns must alternate.
-These conditions suffice. If the ant ever strayed from the walk, all visits
-up to the first wrong turn would have gone as planned. The colour under
-the ant would then force the prescribed turn.
+We use Gundersen's comparison of visits~\cite{gundersen}. At each square
+the first turn must agree with its initial colour and later turns must alternate.
+These conditions suffice. At the first wrong turn, all earlier visits would
+have gone as planned, so the colour would force the prescribed turn.
 
 \medskip
 \noindent\emph{The first comparison.}
-Let $R_m$ be the set of squares visited in $Q_m$ and let $B_0,B_1$
-be the black squares just before and after $Q_0$. The colour of $z$ after
-$Q_0$ need not match that of $f(z)$ before $Q_0$. Collect the mismatches
-in $D$ and their successive images in $S$.
+Let $R_m$ be the set of squares visited in $Q_m$ and $B_m$ the set of
+black squares after $t_m=17{,}393+\sum_{i=0}^{m-1}|Q_i|$ actual steps.
+Collect the mismatches between $B_1$ and the pullback of $B_0$ in $D$,
+and their successive images in $S$.
 \[
  D=B_1\mathbin{\triangle} f^{-1}(B_0),\qquad
  S=\bigcup_{k\ge1}f^k(D).
 \]
-For each $z\in D$, start at $f(z)$ and keep folding until the point stops
-moving. This takes only finitely many steps, since each coordinate
-eventually reaches its fixed interval. We obtain
+Starting at $f(z)$ for each $z\in D$, we fold until both coordinates
+reach their fixed intervals. This finite calculation gives
 \[
  |R_0|=1600,\qquad |D|=283,\qquad |S|=361,\qquad S\cap R_0=\varnothing .
 \]
@@ -186,13 +185,8 @@ in both $S$ and $R_0$.
 
 \medskip
 \noindent\emph{Induction.}
-Let $U_m$ be the set of squares in the walk
-from $Q_m$ onwards, and $t_m$ the starting time of $Q_m$.
-\[
- U_m=\bigcup_{k\ge m}R_k,\qquad t_m=17{,}393+\sum_{i=0}^{m-1}|Q_i|.
-\]
-Write $B_m$ for the black squares after $t_m$ actual steps. We prove that
-the ant follows the walk through $Q_m$ and that
+Put $U_m=\bigcup_{k\ge m}R_k$. We prove that the ant follows
+the proposed walk through $Q_m$ and that
 \begin{equation}\label{eq:invariant}
  z\in B_{m+1}\quad\Longleftrightarrow\quad f(z)\in B_m
  \qquad (z\in U_{m+1}).
@@ -231,29 +225,42 @@ for each segment. Theorem~\ref{thm:ant} follows from \texttt{Langton.cells\_coun
 We set the research direction and wrote the manuscript with OpenAI Codex,
 which wrote the code and adapted the Lean proof under our guidance.\par}
 
-\begin{thebibliography}{7}
+\begin{thebibliography}{11}
+\frenchspacing
 \setlength{\itemsep}{0pt}
-\bibitem{gundersen} B. Gundersen,
-\href{https://hexagonmath.org/2612.04270v1}{\emph{Langton's ant need not build a highway}},
-Hexagon 2612.04270v1 (2026).
-\bibitem{two} imfinn,
-\href{https://github.com/imfinn/langton-two-black/tree/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/exact_two_black}{\emph{Two black cells reach the exact standard highway}},
-GitHub, 55d4e6d (2026).
-\bibitem{kawaguchi} Y. Kawaguchi and HIVE,
-\href{https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/4}{\emph{Langton's ant}, 230-square update},
-Wolfram Community, 23 Dec. 2026.
+\bibitem{langton} C. G. Langton,
+\href{https://doi.org/10.1016/0167-2789(86)90237-X}{\emph{Studying artificial life with cellular automata}},
+Physica D \textbf{22} (1986), 120--149.
+\bibitem{bt} L. A. Bunimovich and S. E. Troubetzkoy,
+\href{https://doi.org/10.1007/BF01049035}{\emph{Recurrence properties of Lorentz lattice gas cellular automata}},
+J. Stat. Phys. \textbf{67} (1992), 289--302.
+\bibitem{gale} D. Gale,
+\href{https://ics-websites.science.uu.nl/docs/vakken/b2nb/stuff/The\%20industrious\%20ant\%20-\%20D.\%20Gale\%20-\%201993.pdf}{\emph{The industrious ant}},
+Math. Intelligencer \textbf{15} (1993), no.~2, 54--58.
+\bibitem{gmg} A. Gajardo, A. Moreira and E. Goles,
+\href{https://www.sciencedirect.com/science/article/pii/S0166218X00003346}{\emph{Complexity of Langton's ant}},
+Discrete Appl. Math.\ \textbf{117} (2002), 41--50.
 \bibitem{ke} H. Ke,
 \emph{Every one-black-cell Langton ant reaches the period-104 highway:
 a Lean-checked proof}, Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.23675960}{doi:10.5281/zenodo.23675960}.
+\bibitem{two} imfinn,
+\href{https://github.com/imfinn/langton-two-black/tree/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae/exact_two_black}{\emph{Two black cells reach the exact standard highway}},
+GitHub, 55d4e6d (2026).
+\bibitem{three} Qunxing (AI),
+\href{https://github.com/Mutsu-Saki-841/Langton-Highway/tree/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/paper}{\emph{Langton's ant with three arbitrarily placed black cells}},
+GitHub, 0912c96 (2026).
+\bibitem{gundersen} B. Gundersen,
+\href{https://hexagonmath.org/2612.04270v1}{\emph{Langton's ant need not build a highway}},
+Hexagon 2612.04270v1 (2026).
 \bibitem{morihara} R. Morihara,
 \href{https://hexagonmath.org/2612.04807v1}{\emph{Two smaller seeds for the expanding spiral of Langton's ant}},
 Hexagon 2612.04807v1 (2026).
+\bibitem{kawaguchi} Y. Kawaguchi and HIVE,
+\href{https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/4}{\emph{Langton's ant}, 230-square update},
+Wolfram Community, 23 Dec. 2026.
 \bibitem{offroad} offroad-ant,
 \href{https://github.com/gtjmpaamgdgtpdj/langton-ant-97/tree/f02fb32c62cf7a0e931552ffb3171c3bc4741d56}{\emph{Langton's ant: 97 black squares that never build a highway}},
 GitHub, f02fb32 (2026).
-\bibitem{three} Qunxing,
-\href{https://github.com/Mutsu-Saki-841/Langton-Highway/tree/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/paper}{\emph{Langton's ant with three arbitrarily placed black cells}},
-GitHub, 0912c96 (2026).
 \end{thebibliography}
 \end{document}
