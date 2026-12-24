@@ -66,3 +66,25 @@ remain available at the linked commit.
 
 **AI use.** We set the research direction and wrote the manuscript with OpenAI Codex,
 which wrote the code and adapted the Lean proof under our guidance.
+
+## Citation
+
+Peiyuan Cai (2026). *Twelve black squares suffice for Langton's ant to avoid the highway*.
+[Hexagon preprint 2612.06991v1](https://hexagonmath.org/2612.06991v1).
+
+If you use the code, please also cite the exact commit you used.
+See [CITATION.cff](CITATION.cff) for the citation metadata.
+
+## License
+
+- **Code.** The Python scripts and Lean proof are licensed under the
+  [MIT License](LICENSE). The adapted Lean proof retains
+  [offroad-ant’s original MIT notice](lean/LICENSE-upstream).
+- **Paper and documentation.** The paper, LaTeX source, figures and README
+  are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  This also covers [seed.json](seed.json) to the extent that copyright or
+  similar rights apply. See the [full license](paper/LICENSE).
+
+When reusing material under CC BY 4.0, credit Peiyuan Cai, link to the
+[original paper](https://hexagonmath.org/2612.06991v1) and the
+[license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.

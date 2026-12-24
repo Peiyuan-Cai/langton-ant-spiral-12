@@ -1,8 +1,25 @@
 cff-version: 1.2.0
-message: "Please cite the note and the exact commit you used."
+type: software
+message: "Please cite the Hexagon preprint. If you use the code, please also cite the exact commit you used."
 title: "Twelve black squares suffice for Langton's ant to avoid the highway"
 authors:
   - family-names: Cai
     given-names: Peiyuan
+    orcid: "https://orcid.org/0009-0005-8425-4087"
     website: "https://github.com/Peiyuan-Cai"
 repository-code: "https://github.com/Peiyuan-Cai/langton-ant-spiral-12"
+license: MIT
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Twelve black squares suffice for Langton's ant to avoid the highway"
+  authors:
+    - family-names: Cai
+      given-names: Peiyuan
+      orcid: "https://orcid.org/0009-0005-8425-4087"
+  journal: "Hexagon"
+  number: "2612.06991v1"
+  year: 2026
+  date-published: "2026-12-24"
+  url: "https://hexagonmath.org/2612.06991v1"
+  license: CC-BY-4.0
